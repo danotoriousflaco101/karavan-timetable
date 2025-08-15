@@ -1,0 +1,29 @@
+- route:
+    id: route-672d
+    nodePrefixId: route-8c6
+    from:
+      id: from-f6a7
+      uri: platform-http
+      parameters:
+        path: /time
+      steps:
+        - setHeader:
+            id: setHeader-28b2
+            name: timeInNewYork
+            expression:
+              simple:
+                id: simple-e3cf
+                expression: >-
+                  ${date-with-timezone:now:America/New_York:dd-MM-yyyy HH:mm:ss
+                  z}
+        - setBody:
+            id: setBody-23d9
+            expression:
+              simple:
+                id: simple-302c
+                expression: >-
+                  Che ore sono a New York, right now? Sono le:
+                  ${header.timeInNewYork}
+        - log:
+            id: log-6bba
+            message: Request received and actual time provided!
